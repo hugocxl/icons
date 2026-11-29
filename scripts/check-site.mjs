@@ -63,6 +63,7 @@ for (const name of pages) {
     "Icons ../icons/",
     "Vectors ../vectors/",
     "Sounds ../sounds/",
+    "Brand ../brand/",
     "@hugocxl/icons ./",
     "Browse browse.html",
     "Docs docs.html",
