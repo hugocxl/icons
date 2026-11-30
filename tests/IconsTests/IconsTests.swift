@@ -59,7 +59,7 @@ import SwiftUI
     #expect(Icon.react.defaultColor != nil)
     #expect(Icon.search.defaultColor == nil)
     let color = NSColor(folder)
-    for (appearance, expected) in [(NSAppearance.Name.aqua, [160, 128, 5]), (.darkAqua, [206, 171, 60])] {
+    for (appearance, expected) in [(NSAppearance.Name.aqua, [146, 107, 24]), (.darkAqua, [237, 181, 65])] {
         let theme = try #require(NSAppearance(named: appearance))
         var resolved: NSColor?
         theme.performAsCurrentDrawingAppearance {
