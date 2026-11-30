@@ -72,12 +72,8 @@ for (const name of pages) {
   assert.equal(doc.querySelector(".ds-masthead > nav.site-stack [aria-current]")?.textContent, "Icons", `${name}: current section`);
   assert.ok(doc.querySelector(".ds-masthead > button.ds-theme[data-ds-theme]"), `${name}: theme button`);
   assert.deepEqual(linkList(doc.querySelector(".ds-footer")), [
-    "@hugocxl/icons https://hugocxl.github.io/stack/icons/",
-    "@hugocxl/vectors https://hugocxl.github.io/stack/vectors/",
-    "@hugocxl/design-system https://hugocxl.github.io/stack/design-system/",
-    "npm https://www.npmjs.com/package/@hugocxl/icons",
-    "License https://github.com/hugocxl/stack/blob/main/icons/LICENSE",
-    "@hugocxl https://github.com/hugocxl",
+    "GitHub https://github.com/hugocxl",
+    "npm https://www.npmjs.com/~hugocxl",
   ]);
   assert.ok(doc.querySelectorAll(".ds-accent, .ds-dot").length <= 2, `${name}: accent budget`);
   assert.ok(doc.querySelectorAll(".ds-button").length <= 1, `${name}: one filled button`);
