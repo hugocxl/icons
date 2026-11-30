@@ -104,47 +104,47 @@ export const hues = {
 };
 export const palette = {
   "blue": {
-    "light": "#3f83ce",
-    "dark": "#3f83ce"
+    "light": "#146aeb",
+    "dark": "#287eff"
   },
   "brown": {
-    "light": "#8f6d53",
-    "dark": "#8f6d53"
+    "light": "#d96326",
+    "dark": "#f98346"
   },
   "green": {
-    "light": "#419445",
-    "dark": "#4b9d4e"
+    "light": "#35a527",
+    "dark": "#54c546"
   },
   "orange": {
-    "light": "#bb702f",
-    "dark": "#c77b3b"
+    "light": "#d96326",
+    "dark": "#f98346"
   },
   "pink": {
-    "light": "#c23b62",
-    "dark": "#c23b62"
+    "light": "#f31a7c",
+    "dark": "#f6539d"
   },
   "purple": {
-    "light": "#993ab8",
-    "dark": "#9e3fbd"
+    "light": "#682fff",
+    "dark": "#7b49ff"
   },
   "red": {
-    "light": "#c43d3d",
-    "dark": "#c43d3d"
+    "light": "#ed2b32",
+    "dark": "#f9524e"
   },
   "sky": {
-    "light": "#388cb0",
-    "dark": "#4c9fc3"
+    "light": "#146aeb",
+    "dark": "#287eff"
   },
   "teal": {
-    "light": "#378f99",
-    "dark": "#4da3ad"
+    "light": "#35a527",
+    "dark": "#54c546"
   },
   "violet": {
-    "light": "#633cc7",
-    "dark": "#7350dc"
+    "light": "#682fff",
+    "dark": "#7b49ff"
   },
   "yellow": {
-    "light": "#a08005",
-    "dark": "#ceab3c"
+    "light": "#926b18",
+    "dark": "#edb541"
   }
 };

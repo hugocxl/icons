@@ -154,7 +154,7 @@ test('assigned colors drive filtering, previews, snippets and the exported drawi
   await settle();
   const preview = $('ui-preview').querySelector('svg');
   assert.match(preview.getAttribute('style'), /var\(--ds-yellow/);
-  assert.equal(preview.getAttribute('color'), '#a08005');
+  assert.equal(preview.getAttribute('color'), '#926b18');
   assert.equal($('ui-download').getAttribute('href'), 'svg/colored/stroke/folder.svg');
   assert.equal($('ui-download').download, 'folder-stroke-colored.svg');
   assert.match($('ui-snippet').textContent, /color=\{defaultColor\('folder'\)\}/);

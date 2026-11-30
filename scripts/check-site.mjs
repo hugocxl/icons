@@ -57,19 +57,18 @@ for (const name of pages) {
   assert.ok(doc.querySelector('head script[type=module][src="system/ds.js"]'), `${name}: ds.js`);
   assert.equal(body.firstElementChild.className, "ds-masthead", `${name}: masthead first`);
   assert.equal(body.lastElementChild.className, "ds-footer", `${name}: footer last`);
-  assert.deepEqual(linkList(doc.querySelector(".ds-masthead")), [
-    "Stack ../",
-    "Design system ../design-system/",
-    "Icons ../icons/",
-    "Vectors ../vectors/",
-    "Sounds ../sounds/",
-    "Brand ../brand/",
-    "@hugocxl/icons ./",
-    "Browse browse.html",
-    "Docs docs.html",
-    "GitHub https://github.com/hugocxl/stack/tree/main/icons",
+  assert.deepEqual([...doc.querySelectorAll(".ds-masthead a")].map((a) => a.getAttribute("href")), [
+    "../",
+    "../design-system/",
+    "../brand/",
+    "../icons/",
+    "../vectors/",
+    "../sounds/",
+    "browse.html",
+    "docs.html",
+    "https://github.com/hugocxl/stack/tree/main/icons",
   ]);
-  assert.equal(doc.querySelector(".ds-masthead > nav.site-stack [aria-current]")?.textContent, "Icons", `${name}: current section`);
+  assert.equal(doc.querySelector(".ds-masthead [aria-current]")?.getAttribute("href"), "../icons/", `${name}: current section`);
   assert.ok(doc.querySelector(".ds-masthead > button.ds-theme[data-ds-theme]"), `${name}: theme button`);
   assert.deepEqual(linkList(doc.querySelector(".ds-footer")), [
     "GitHub https://github.com/hugocxl",
