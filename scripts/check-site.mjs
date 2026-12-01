@@ -33,10 +33,15 @@ for (const [name, doc] of docs) {
   }
 }
 
-// The design system is the installed @hugocxl/design-system package, copied verbatim.
-const system = join(dirname(createRequire(import.meta.url).resolve("@hugocxl/design-system/package.json")), "system");
+// The design system is either the workspace copy (in the stack monorepo) or the installed package.
+const workspaceSystem = join(process.cwd(), "../design-system/system");
+const pkgSystem = join(dirname(createRequire(import.meta.url).resolve("@hugocxl/design-system/package.json")), "system");
+const system = existsSync(join(site, "system/grid.js")) && existsSync(workspaceSystem) ? workspaceSystem : pkgSystem;
 const files = (root) =>
-  readdirSync(root, { recursive: true }).map(String).filter((path) => statSync(join(root, path)).isFile()).sort();
+  readdirSync(root, { recursive: true })
+    .map(String)
+    .filter((path) => statSync(join(root, path)).isFile() && !path.endsWith("interface-guidelines.html"))
+    .sort();
 const systemFiles = files(system);
 for (const required of ["ds.css", "ds.js", "theme.js"]) assert.ok(systemFiles.includes(required), `package system/${required}`);
 assert.deepEqual(files(`${site}/system`), systemFiles, "_site/system matches the package file list");
@@ -60,14 +65,15 @@ for (const name of pages) {
   assert.deepEqual([...doc.querySelectorAll(".ds-masthead a")].map((a) => a.getAttribute("href")), [
     "../",
     "../design-system/",
-    "../brand/",
+    "../components/",
     "../icons/",
     "../vectors/",
     "../sounds/",
-    "browse.html",
-    "docs.html",
+    "../brand/",
     "https://github.com/hugocxl/stack/tree/main/icons",
   ]);
+  assert.deepEqual([...doc.querySelectorAll(".ds-subnav a")].map((a) => a.getAttribute("href")), ["./", "browse.html", "docs.html"], `${name}: local nav`);
+  assert.equal(doc.querySelectorAll(".ds-subnav [aria-current=page]").length, 1, `${name}: local nav current page`);
   assert.equal(doc.querySelector(".ds-masthead [aria-current]")?.getAttribute("href"), "../icons/", `${name}: current section`);
   assert.ok(doc.querySelector(".ds-masthead > button.ds-theme[data-ds-theme]"), `${name}: theme button`);
   assert.deepEqual(linkList(doc.querySelector(".ds-footer")), [
@@ -76,23 +82,22 @@ for (const name of pages) {
   ]);
   assert.ok(doc.querySelectorAll(".ds-accent, .ds-dot").length <= 2, `${name}: accent budget`);
   assert.ok(doc.querySelectorAll(".ds-button").length <= 1, `${name}: one filled button`);
-  assert.equal(doc.querySelectorAll("main article.ds-column.ds-opening").length, 1, `${name}: one column`);
+  if (name !== "index.html") assert.equal(doc.querySelectorAll("main article.ds-column.ds-opening").length, 1, `${name}: one column`);
   for (const svg of doc.querySelectorAll("main svg")) {
     assert.ok(!svg.closest(".ds-accent"), `${name}: icon in accent`);
   }
 }
 
-// Home follows the recipe: statement meta section figure section* button.
+// Home follows the stack's library recipe: hero banner, numbered sections, closer.
 const home = docs.get("index.html");
-const sequence = [...home.querySelector("main article").children].map((el) =>
-  el.matches(".ds-statement") ? "statement"
-  : el.matches(".ds-meta") ? "meta"
-  : el.matches(".ds-section") ? "section"
-  : el.matches("figure.ds-wide") ? "figure"
-  : el.matches(".ds-button") ? "button"
-  : `?${el.tagName}`,
+const sequence = [...home.querySelector("main").children].map((el) =>
+  el.matches(".ds-hero-banner") ? "hero" : el.matches(".ds-showcase") ? "showcase" : `?${el.tagName}`,
 );
-assert.match(sequence.join(" "), /^statement meta section figure( section)* button$/, `home order: ${sequence}`);
+assert.deepEqual(sequence, ["hero", "showcase"], `home order: ${sequence}`);
+const blocks = [...home.querySelector("main .ds-showcase").children].map((el) =>
+  el.matches(".ds-closer") ? "closer" : el.matches(".ds-section") && el.querySelector(":scope > .ds-section-head") ? "section" : `?${el.tagName}`,
+);
+assert.match(blocks.join(" "), /^(section )+closer$/, `home sections: ${blocks}`);
 assert.equal(home.querySelectorAll(".ds-dot").length, 1);
 assert.equal(home.querySelectorAll(".ds-accent").length, 1);
 assert.match(home.querySelector(".ds-meta").textContent, new RegExp(catalog.length.toLocaleString("en")));

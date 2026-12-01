@@ -128,9 +128,13 @@ for (const style of STYLES) {
   }
 }
 
+// Mark the page's own link in the library's local nav.
+const markCurrent = (html, page) =>
+  html.replace(/<nav class="ds-subnav"[\s\S]*?<\/nav>/, (nav) =>
+    nav.replace(`href="${page === "index.html" ? "./" : page}">`, (link) => link.replace(">", ' aria-current="page">')));
 const values = { ...facts, specimen, categories: categoryButtons, catalog: browseData, docs, "docs-title": escape(docsTitle) };
 for (const page of ["index.html", "browse.html", "docs.html"]) {
-  writeFileSync(`${out}/${page}`, render(read(`website/${page}`), values));
+  writeFileSync(`${out}/${page}`, markCurrent(render(read(`website/${page}`), values), page));
 }
 
 // Old addresses keep working.

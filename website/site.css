@@ -158,3 +158,9 @@
 @media (max-width: 480px) { .site-detail { padding: var(--ds-space-5) } }
 
 /* ─── Stack navigation ───────────────────────────────────────────────── */
+
+/* ─── Home: the specimen across the showcase ─────────────────────────── */
+.site-figure .ds-media { aspect-ratio: 2 / 1 }
+.site-figure .site-specimen { width: min(76%, 46rem); grid-template-columns: repeat(8, minmax(0, 1fr)) }
+@container (max-width: 44rem) { .site-figure .site-specimen { grid-template-columns: repeat(6, minmax(0, 1fr)) } }
+@media (max-width: 760px) { .site-figure .ds-media { aspect-ratio: 4 / 3 } }
