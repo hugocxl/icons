@@ -11,9 +11,7 @@
     "build": "pnpm run generate",
     "typecheck": "tsc -p tests/tsconfig.json && tsc -p tests/tsconfig.native.json",
     "validate": "bash scripts/validate.sh",
-    "test:swift": "cd .. && swift test --filter IconsTests",
-    "build:site": "node scripts/build-site.mjs",
-    "check:site": "node scripts/check-site.mjs"
+    "test:swift": "cd .. && swift test --filter IconsTests"
   },
   "devDependencies": {
     "@hugocxl/design-system": "^0.3.20",

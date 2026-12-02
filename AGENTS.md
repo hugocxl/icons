@@ -28,7 +28,6 @@ icons/ + catalog.json  →  scripts/generate.py  →  packages/icons/dist, Sourc
 pnpm install
 python -m pip install -r scripts/icons/requirements.txt
 pnpm run validate        # artwork, review hashes, coverage, generation drift, tests, types, packing
-pnpm run build:site && pnpm run check:site
 ```
 
 Swift builds need macOS and Xcode; CI runs them.
@@ -42,6 +41,9 @@ a style or a name the skill mentions, update the skill in the same commit;
 `tests/skill.test.mjs` checks every name and import in it.
 
 ## Releases and websites
+
+The icons' pages (home, browse, docs) live in the stack website, `website/src/pages/icons/`, built from `@hugocxl/components`; `docs/USAGE.md` is the docs page.
+
 
 Every push to `main` that changes `icons/` and passes `.github/workflows/icons.yml` publishes a new
 npm version and a GitHub release tagged `icons-v<version>`, then redeploys the stack website and
