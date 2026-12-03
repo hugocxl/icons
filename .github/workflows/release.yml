@@ -38,8 +38,8 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
-      - run: swift test --filter IconsTests
-      - run: xcodebuild -scheme Icons -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/icons-ios CODE_SIGNING_ALLOWED=NO build
+      - run: xcodebuild -scheme icons -destination 'platform=macOS' -derivedDataPath /tmp/icons-macos -only-testing:IconsTests test
+      - run: xcodebuild -scheme icons -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/icons-ios CODE_SIGNING_ALLOWED=NO build
       - run: swift scripts/icons/render-sheet.swift icons /tmp/tab-icons-preview.png --size 16 --scale 2
   # npm trusted publishing checks this file name (release.yml), so publishing stays in this workflow.
   release:
