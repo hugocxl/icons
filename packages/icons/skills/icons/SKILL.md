@@ -17,7 +17,7 @@ with the same names for SVG files, JavaScript, React, React Native and Swift.
    are about to use before you finish. A made-up name fails at import time.
 3. **Icons label actions.** Put an icon before the words of a link, button or label, or alone
    in an icon button that has an accessible label. Do not decorate headings or body text.
-4. **One style per surface.** With `@hugocxl/design-system`, use **Stroke**. Elsewhere,
+4. **One style per surface.** With `@hugocxl/design`, use **Stroke**. Elsewhere,
    pick one style for the product and keep it. Brand marks exist in Duotone only.
 5. **Icons take the text color.** They draw in `currentColor`. Color an icon only when the
    color means something: an assigned kind color or a status (see below).
@@ -75,7 +75,7 @@ import { BookOpenIcon, SearchIcon } from '@hugocxl/icons/react/stroke';
 - Keep icons at 16, 20 or 24 px; they are drawn for 16. For an illustration larger than about
   64 px, use `@hugocxl/vectors` instead.
 
-With `@hugocxl/design-system` markup, give the inline SVG `class="ds-icon"` and
+With `@hugocxl/design` markup, give the inline SVG `class="ds-icon"` and
 `data-icon="<name>"`, or pass `className="ds-icon"` to the React component. It then sizes to
 `1em` and keeps the system's spacing.
 

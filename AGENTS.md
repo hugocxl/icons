@@ -17,8 +17,11 @@ icons/ + catalog.json  →  scripts/generate.py  →  packages/icons/dist, Sourc
 - Everything under `packages/icons/dist`, `Sources/Icons/Resources`, the Swift files marked
   `// Generated` in `Sources/Icons` and `docs/CATALOG.md` is generated and committed. Run
   `pnpm run generate`; never edit it by hand.
-- Assigned icon colors come from the `@hugocxl/design-system` color tokens, pinned as a dev
-  dependency so generation is reproducible. Bumping it regenerates the hue assets.
+- Assigned icon colors come from the `@hugocxl/design-system` color tokens, pinned at 0.3.20 as a dev
+  dependency so generation is reproducible. Bumping it regenerates the hue assets. The pin stays
+  because its successor `@hugocxl/design` (replaces design-system, now deprecated) does not ship
+  the hue tokens (red, orange, green, blue, ...) the generator reads; move off it only once
+  `@hugocxl/design` provides them.
 - `docs/audit.json` binds a visual verdict to the hash of every SVG. Changed artwork fails
   validation until you render it, inspect it and update its entry. Never rehash without looking.
 - Kind colors live in `scripts/icons/default-hues.json`.
