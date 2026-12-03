@@ -94,7 +94,7 @@ jobs:
             echo "::warning::STACK_DEPLOY_TOKEN is not set, so the sites were not rebuilt."
             exit 0
           fi
-          for repo in tab quickshot agentkit; do
+          for repo in tab snapshot agentkit; do
             gh workflow run pages.yml --repo "hugocxl/$repo" --ref main
             echo "Started the hugocxl/$repo site deploy."
           done
