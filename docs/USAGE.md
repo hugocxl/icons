@@ -23,7 +23,7 @@ Download or clone the repository and copy the SVGs you need from [`icons/`](../i
 No dependencies or build step are required to use the artwork.
 
 ```sh
-git clone https://github.com/hugocxl/stack.git   # the icons are in stack/icons/icons
+git clone https://github.com/hugocxl/icons.git   # the SVGs are in icons/
 ```
 
 The icons use `currentColor` and filled vector geometry. New UI symbols use a
@@ -37,25 +37,22 @@ Inline an SVG in HTML to inherit CSS `color`. When loading SVGs through an
 `<img>` tag, parent CSS color does not propagate into the file. Native apps can
 load them as template images and apply their own tint.
 
-Use the [icon browser](https://hugocxl.github.io/stack/icons/browse.html) to search by
-name or category, switch styles, preview sizes, and copy or download an SVG.
-Each icon also shows its import for every platform. The
-[complete catalog](../docs/CATALOG.md) lists every available name.
+The [complete catalog](CATALOG.md) lists every available name, and the agent skill's
+`scripts/search.mjs` searches it by name, category or synonym.
 
 ## Swift / SwiftUI
 
 The Swift package exposes the `Icons` library for Swift 6+, macOS 12+, iOS
-15+, tvOS 15+, and watchOS 8+. It ships in the `hugocxlStack` package
-at the root of the [stack](https://github.com/hugocxl/stack) monorepo, together with `Vectors`.
+15+, tvOS 15+, and watchOS 8+, declared in this repository's `Package.swift`.
 Add the repository as a Swift Package Manager dependency using a release tag, or add it as a
 local package while developing. Then add `Icons` to your app target. For a `Package.swift`
 dependency:
 
 ```swift
-.package(url: "https://github.com/hugocxl/stack.git", from: "0.1.0")
+.package(url: "https://github.com/hugocxl/icons.git", from: "1.0.0")
 ```
 
-Add `.product(name: "Icons", package: "stack")` to your target's dependencies.
+Add `.product(name: "Icons", package: "icons")` to your target's dependencies.
 
 ```swift
 import Icons

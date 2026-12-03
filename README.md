@@ -1,43 +1,47 @@
 # @hugocxl/icons
 
-### Small details. A whole lot of character.
+A family of **2,462 rounded icons** in three styles (Duotone, Solid and Stroke) for the web,
+React, React Native and Swift. Previously part of hugocxl/stack.
 
-A family of **2,462 rounded icons** for the things you build. From everyday navigation to creative tools, they give your apps and websites one clear, consistent voice.
+[Read the docs](docs/USAGE.md) · [Browse the catalog](docs/CATALOG.md) · [npm](https://www.npmjs.com/package/@hugocxl/icons)
 
-[Browse the icons](https://hugocxl.github.io/stack/icons/browse.html) · [Read the docs](https://hugocxl.github.io/stack/icons/docs.html) · [Visit the website](https://hugocxl.github.io/stack/icons/)
+## Install
 
-[![A selection of rounded icons from the collection](.github/preview.png)](https://hugocxl.github.io/stack/icons/)
+```sh
+npm install @hugocxl/icons
+```
 
-## One family. Three expressions.
+```js
+import { SearchIcon } from '@hugocxl/icons/react';           // or /js, /react-native
+import { SearchIcon as Stroke } from '@hugocxl/icons/react/stroke';
+```
 
-**Duotone** adds a quiet sense of depth. **Solid** brings emphasis. **Stroke** keeps things light. Every icon shares the same rounded character, so you can move between styles without losing your rhythm.
+Swift Package Manager (Swift 6+, macOS 12+, iOS 15+, tvOS 15+, watchOS 8+):
 
-2,381 interface icons come in all three styles, across 33 categories, alongside 81 brand marks.
+```swift
+.package(url: "https://github.com/hugocxl/icons.git", from: "1.0.0")
+// target dependency: .product(name: "Icons", package: "icons")
+```
 
-Icons inherit text color by default. For file trees and tool lists, choose **Color → Assigned** in the browser to see folders in yellow, terminals in green, and React in sky. The [assigned colors](docs/USAGE.md#use-an-assigned-color) adapt to light and dark appearances.
+```swift
+import Icons
+StrokeIcon.search.image
+```
 
-## Made to feel at home
+The npm package also ships an agent skill in `skills/icons/` with a catalog search script.
 
-- **Consistent by design.** Shared shapes and proportions, from the first toolbar to the last settings screen.
-- **Easy to find.** Search by name or category, compare the styles, and take the one you need.
-- **Ready where you build.** The same icons on the web, in React and React Native, and in native Apple apps.
-- **Free to use.** Open source, for personal and commercial work.
+## Develop
 
-## Part of a stack
-
-Four libraries, designed to work as one.
-
-- **[@hugocxl/icons](https://hugocxl.github.io/stack/icons/)** labels what people can do.
-- **[@hugocxl/vectors](https://hugocxl.github.io/stack/vectors/)** illustrates what you mean.
-- **[@hugocxl/sounds](https://hugocxl.github.io/stack/sounds/)** makes it feel like something.
-- **[@hugocxl/design-system](https://hugocxl.github.io/stack/design-system/)** gives them the type, color and space to live in.
-
-**Building with an AI agent?** The package ships an agent skill in `skills/icons/`, and
-[hugocxl/stack](https://github.com/hugocxl/stack) sets up any project so every agent uses the
-four libraries the same way.
+```sh
+pnpm install
+python3 -m pip install -r scripts/icons/requirements.txt
+pnpm test          # JS tests
+pnpm run validate  # artwork, review hashes, generation drift, tests, types, packing
+swift test         # Swift library (macOS)
+```
 
 ## License
 
-The original artwork is [MIT licensed](LICENSE). Some icons are adapted from open-source collections and keep their own licenses, and brand marks belong to their owners. [NOTICE](NOTICE) has the details.
-
-Made by [Hugo](https://github.com/hugocxl), growing out of the icons for [Tab](https://hugocxl.github.io/tab/). Ideas and contributions are welcome: [open an issue](https://github.com/hugocxl/stack/issues).
+The original artwork is [MIT licensed](LICENSE). Some icons are adapted from open-source
+collections and keep their own licenses, and brand marks belong to their owners.
+[NOTICE](NOTICE) has the details.

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { releaseVersion, releaseTag, stampVersion } from '../scripts/prepare-release.mjs';
 
 test('release versions are deterministic on retry and distinct across runs', () => {
-  assert.equal(releaseVersion('2'), '0.2.34');
+  assert.equal(releaseVersion('2'), '0.2.49');
   assert.equal(releaseVersion('2'), releaseVersion(2));
   assert.notEqual(releaseVersion(2), releaseVersion(3));
   for (const invalid of [undefined, 0, -1, '1.2', '01', 'abc', '9007199254740992']) {
