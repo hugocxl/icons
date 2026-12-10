@@ -45,6 +45,20 @@ messages are `<Added|Changed|Removed|Improved|Fixed>: <One user-facing sentence.
 a style or a name the skill mentions, update the skill in the same commit;
 `tests/skill.test.mjs` checks every name and import in it.
 
+## The website
+
+`website/` builds https://hugocxl.github.io/icons/ (`.github/workflows/pages.yml`, through
+`reusable-pages.yml` in hugocxl/workflows, on pushes that touch the site, the artwork, the
+catalog or `docs/USAGE.md`). Plain HTML templates and partials in `@hugocxl/design` 0.8.0
+markup, no CSS of its own. The icons on it are this repository's `icons/` artwork and the docs
+page is `docs/USAGE.md`, so keep that file plain Markdown (headings, paragraphs, code, tables).
+
+```sh
+cd website && npm ci && npm run build:site && npm run check:site   # output in website/_site
+```
+
+It is not part of the npm package or `pnpm run validate`.
+
 ## Releases
 
 Every push to `main` that passes `.github/workflows/release.yml` publishes a new npm version

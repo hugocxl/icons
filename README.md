@@ -3,7 +3,7 @@
 A family of **2,462 rounded icons** in three styles (Duotone, Solid and Stroke) for the web,
 React, React Native and Swift. Previously part of hugocxl/stack.
 
-[Read the docs](docs/USAGE.md) · [Browse the catalog](docs/CATALOG.md) · [npm](https://www.npmjs.com/package/@hugocxl/icons)
+[Website](https://hugocxl.github.io/icons/) · [Read the docs](docs/USAGE.md) · [Browse the catalog](docs/CATALOG.md) · [npm](https://www.npmjs.com/package/@hugocxl/icons)
 
 ## Install
 

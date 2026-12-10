@@ -1,0 +1,129 @@
+{{head title="Icons · @hugocxl/icons" canonical="" description="{{count}} rounded icons in Duotone, Solid and Stroke for the web, React, React Native and Swift. Plain SVG files, free and open source."}}
+</head>
+<body class="ds" data-layout="plain">
+{{masthead}}
+  <main>
+  <div class="ds-bento">
+    <section class="ds-tile" data-kind="hero" data-span="7">
+      <span class="ds-label">@hugocxl/icons</span>
+      <h1>Icons. <span class="ds-muted">{{count}} rounded icons in three styles.</span></h1>
+      <p>Duotone, Solid and Stroke, for the web, React, React Native and Swift. <span class="ds-muted">Every icon is a plain SVG file, and the same names ship in every package.</span></p>
+      <p class="ds-actions"><a class="ds-button" href="#install">Install</a><a class="ds-more" href="docs.html">Read the docs{{icon arrow-right}}</a></p>
+    </section>
+    <section class="ds-tile" data-span="5" data-tone="aurora" aria-label="A sample of the icons">
+      <p>{{glyphs duotone 56 folder search terminal mail calendar camera cloud bell image music map globe shield lock user heart star bookmark trash pencil chart-pie cpu sun leaf home inbox send phone video film book key gift coins store truck plane compass flag clock tree flame}}</p>
+      <p class="ds-footnote">Duotone at 56 pixels</p>
+    </section>
+
+    <section class="ds-section" id="styles">
+      <h2>Three styles</h2>
+      <p>Every interface icon comes in Duotone, Solid and Stroke, with the same name in each. <span class="ds-muted">Duotone is the default: a second tone appears only where it shows a surface or depth, and linear symbols such as arrows stay in one tint. The {{brands}} brand marks are Duotone only.</span></p>
+    </section>
+
+    <section class="ds-tile" data-span="4">
+      <h2>Duotone</h2>
+      <p>The default. <code>@hugocxl/icons/react</code></p>
+      <ul class="ds-list"><li>{{glyphs duotone 32 folder search mail calendar camera cloud bell image trash pencil heart star}}</li></ul>
+    </section>
+    <section class="ds-tile" data-span="4">
+      <h2>Solid</h2>
+      <p>Filled shapes. <code>@hugocxl/icons/react/solid</code></p>
+      <ul class="ds-list"><li>{{glyphs solid 32 folder search mail calendar camera cloud bell image trash pencil heart star}}</li></ul>
+    </section>
+    <section class="ds-tile" data-span="4">
+      <h2>Stroke</h2>
+      <p>Outlines only. <code>@hugocxl/icons/react/stroke</code></p>
+      <ul class="ds-list"><li>{{glyphs stroke 32 folder search mail calendar camera cloud bell image trash pencil heart star}}</li></ul>
+    </section>
+
+    <section class="ds-tile" data-span="12" data-layout="split" id="sizes">
+      <div>
+        <span class="ds-label">Sizes</span>
+        <h2>Drawn on a 16 pixel grid.</h2>
+        <p>The default size is 16, and the icons scale to any size you set. They draw in <code>currentColor</code>, so they take the color of the text around them, in light and dark.</p>
+      </div>
+      {{sizes folder}}
+    </section>
+
+    <section class="ds-section" id="categories">
+      <h2>Every category</h2>
+      <p>{{count}} names in {{categories}} categories, {{drawings}} drawings in all. <span class="ds-muted">Here are a few from twelve of them. The <a href="https://github.com/hugocxl/icons/blob/main/docs/CATALOG.md">catalog</a> lists every name.</span></p>
+    </section>
+
+{{categoryTiles}}
+
+    <section class="ds-section" id="install">
+      <h2>Install</h2>
+      <p>One npm package for JavaScript, React and React Native, and one Swift package for Apple platforms. <span class="ds-muted">All of them use the same names and the same artwork. The <a href="docs.html">docs</a> cover each one in full.</span></p>
+    </section>
+
+    <section class="ds-tile" data-span="6" id="react">
+      <span class="ds-label">React</span>
+      <h2>Typed components</h2>
+      <p>React 18 and 19, per-icon imports and tree shaking. Icons without a label are decorative.</p>
+      <div class="ds-code"><pre tabindex="0"><code>npm install @hugocxl/icons</code></pre><button type="button">Copy</button></div>
+      <div class="ds-code"><pre tabindex="0"><code>import { SearchIcon } from '@hugocxl/icons/react';
+
+&lt;SearchIcon size={24} aria-label="Search" /&gt;</code></pre><button type="button">Copy</button></div>
+    </section>
+    <section class="ds-tile" data-span="6" id="react-native">
+      <span class="ds-label">React Native and Expo</span>
+      <h2>The same API on phones</h2>
+      <p>Built on <code>react-native-svg</code>, with no SVG transformer or Metro configuration.</p>
+      <div class="ds-code"><pre tabindex="0"><code>npm install @hugocxl/icons
+npx expo install react-native-svg</code></pre><button type="button">Copy</button></div>
+      <div class="ds-code"><pre tabindex="0"><code>import { SearchIcon } from '@hugocxl/icons/react-native';
+
+&lt;SearchIcon size={24} color="#64748b" /&gt;</code></pre><button type="button">Copy</button></div>
+    </section>
+    <section class="ds-tile" data-span="6" id="swift">
+      <span class="ds-label">Swift</span>
+      <h2>SwiftUI, UIKit and AppKit</h2>
+      <p>Swift 6 or later, on macOS 12, iOS 15, tvOS 15 and watchOS 8 or later, from a vector asset catalog.</p>
+      <div class="ds-code"><pre tabindex="0"><code>.package(url: "https://github.com/hugocxl/icons.git", from: "1.0.0")</code></pre><button type="button">Copy</button></div>
+      <div class="ds-code"><pre tabindex="0"><code>import Icons
+
+Icon.search.image         // Duotone
+SolidIcon.search.image    // Solid
+StrokeIcon.search.image   // Stroke</code></pre><button type="button">Copy</button></div>
+    </section>
+    <section class="ds-tile" data-span="6" id="javascript">
+      <span class="ds-label">JavaScript</span>
+      <h2>SVG strings, no framework</h2>
+      <p>For the browser or the server. The React and React Native peers are optional, so nothing else installs.</p>
+      <div class="ds-code"><pre tabindex="0"><code>npm install @hugocxl/icons</code></pre><button type="button">Copy</button></div>
+      <div class="ds-code"><pre tabindex="0"><code>import { SearchIcon } from '@hugocxl/icons/js';
+
+element.innerHTML = SearchIcon;</code></pre><button type="button">Copy</button></div>
+    </section>
+
+    <section class="ds-tile" data-span="12" aria-label="What comes with every icon">
+      <ul class="ds-features">
+        <li>{{icon file}}<h3>Plain SVG files</h3><p>Copy any icon from the repository. No dependency or build step.</p></li>
+        <li>{{icon layers}}<h3>Pick a style per import</h3><p>Add <code>/solid</code> or <code>/stroke</code> to a JavaScript import path.</p></li>
+        <li>{{icon accessibility}}<h3>Decorative by default</h3><p>React icons stay hidden from screen readers until you give one a label.</p></li>
+        <li>{{icon palette}}<h3>Assigned colors</h3><p>Opt in to a color per name: folders in yellow, terminals in green.</p></li>
+      </ul>
+    </section>
+
+    <section class="ds-tile" data-span="7" data-tone="ink" id="agents">
+      <span class="ds-label">For agents</span>
+      <h2>A skill ships in the package.</h2>
+      <p>Coding agents in your project can read <code>skills/icons</code> from the npm package and search the catalog by name, category or synonym before they pick an icon.</p>
+    </section>
+    <section class="ds-tile" data-span="5" id="license">
+      <span class="ds-label">License</span>
+      <h2>Free and open source.</h2>
+      <p>The original artwork is MIT licensed. Icons adapted from open-source collections keep their own licenses, and brand marks belong to their owners.</p>
+      <p class="ds-actions"><a class="ds-more" href="https://github.com/hugocxl/icons/blob/main/NOTICE">Read the notice{{icon arrow-up-right}}</a></p>
+    </section>
+
+    <section class="ds-cta">
+      <h2>Icons. <span class="ds-muted">{{count}} names, one install.</span></h2>
+      <p class="ds-actions"><a class="ds-button" href="https://www.npmjs.com/package/@hugocxl/icons">Get it on npm</a><a class="ds-more" href="https://github.com/hugocxl/icons">GitHub{{icon arrow-up-right}}</a></p>
+    </section>
+  </div>
+  </main>
+{{footer}}
+</body>
+</html>

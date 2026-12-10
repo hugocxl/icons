@@ -178,9 +178,7 @@ list, you can opt into the library’s assigned color. Folders use yellow,
 terminals use green, and React uses sky. A name has the same hue in every
 supported drawing style. Keep action icons in the surrounding tint.
 
-Choose **Color → Assigned** in the icon browser to see the available names.
-Copy or download the SVG in your chosen style. The file includes its light and
-dark colors and also picks up the matching `--ds-<hue>` token when inlined.
+In JavaScript, `defaultColor` returns a name's assigned color.
 
 ```tsx
 import { FolderIcon } from '@hugocxl/icons/react/stroke/folder';

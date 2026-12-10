@@ -1,0 +1,12 @@
+{
+  "name": "icons-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:site": "node scripts/build-site.mjs",
+    "check:site": "node scripts/check-site.mjs"
+  },
+  "devDependencies": {
+    "@hugocxl/design": "^0.8.0"
+  }
+}
